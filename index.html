@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Her Little Store | A Little World of Happiness</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff8fc;
+    color:#372438;
+    overflow-x:hidden;
+}
+
+/* INTRO ANIMATION */
+
+.intro{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at 50% 40%,#713c72,#29152f 65%,#160d20);
+    animation:introDisappear 1s ease 3.8s forwards;
+}
+
+.intro-title{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:3px;
+    padding:15px;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(28px,7vw,65px);
+    font-weight:800;
+    color:#fff;
+    text-shadow:0 0 25px #ff8dce;
+}
+
+.intro-title span{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(-150vh) rotate(15deg);
+    animation:letterFall .8s cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+.intro-subtitle{
+    color:#ffc2e3;
+    font-size:12px;
+    letter-spacing:5px;
+    margin-top:20px;
+    opacity:0;
+    animation:fadeIn 1s ease 2s forwards;
+}
+
+@keyframes letterFall{
+    70%{transform:translateY(12px) rotate(-5deg);}
+    100%{opacity:1;transform:translateY(0) rotate(0);}
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+@keyframes introDisappear{
+    to{opacity:0;visibility:hidden;pointer-events:none;}
+}
+
+/* BACKGROUND EFFECTS */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.25;
+    z-index:-1;
+    pointer-events:none;
+}
+
+body::before{
+    background:#f56bb9;
+    top:100px;
+    left:-180px;
+}
+
+body::after{
+    background:#9e6ce8;
+    right:-180px;
+    bottom:100px;
+}
+
+.particle{
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:#f27ab9;
+    border-radius:50%;
+    opacity:.4;
+    z-index:-1;
+    pointer-events:none;
+    animation:floatParticle 9s infinite ease-in-out;
+}
+
+@keyframes floatParticle{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-90px);}
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#ffffffed;
+    backdrop-filter:blur(20px);
+    padding:15px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 25px #b94b8510;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#d94b91;
+    font-size:23px;
+    font-weight:800;
+}
+
+.logo-icon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#ffb1dc,#d93f91);
+    color:white;
+    font-size:24px;
+    box-shadow:0 5px 18px #e84c9b55;
+}
+
+nav{
+    display:flex;
+    gap:22px;
+}
+
+nav a{
+    color:#543b54;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#e64b9b;
+}
+
+/* HERO */
+
+.hero{
+    min-height:620px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:70px 8%;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(ellipse at 15% 20%,#ffc0df 0%,transparent 45%),
+    radial-gradient(ellipse at 90% 80%,#c7a4f4 0%,transparent 45%),
+    linear-gradient(135deg,#fff0f8,#f8e9ff 50%,#ffe8f3);
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    border:1px solid #ffffffaa;
+    border-radius:50%;
+    top:-200px;
+    right:-100px;
+    box-shadow:0 0 0 35px #ffffff20,
+               0 0 0 70px #ffffff15;
+}
+
+.hero-content{
+    position:relative;
+    max-width:800px;
+    animation:heroReveal 1.2s ease both;
+}
+
+@keyframes heroReveal{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.hero-tag{
+    display:inline-block;
+    padding:9px 20px;
+    background:#ffffffa8;
+    border:1px solid #ffffff;
+    border-radius:30px;
+    color:#b74485;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(42px,8vw,75px);
+    line-height:1.15;
+    color:#492849;
+}
+
+.hero h1 span{
+    display:block;
+    background:linear-gradient(90deg,#df4699,#9c55c7);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:600px;
+    margin:25px auto 30px;
+    line-height:1.9;
+    color:#735d75;
+    font-size:16px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 32px;
+    background:linear-gradient(135deg,#f05aa7,#bd55c7);
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:700;
+    box-shadow:0 10px 25px #d84a9b44;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px #d84a9b66;
+}
+
+/* SECTIONS */
+
+section{
+    padding:85px 8%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:40px;
+    color:#d94b91;
+}
+
+.heading p{
+    margin-top:10px;
+    color:#927b92;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:22px;
+}
+
+.card{
+    text-align:center;
+    padding:38px 15px;
+    border-radius:25px;
+    background:#fff;
+    border:1px solid #f8d8e9;
+    box-shadow:0 10px 30px #a84c7810;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 20px 35px #d94b9125;
+}
+
+.card .icon{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#75466e;
+    font-size:16px;
+}
+
+.card:nth-child(2){background:#f1f7ff;}
+.card:nth-child(3){background:#fff5e9;}
+.card:nth-child(4){background:#effbef;}
+.card:nth-child(5){background:#f6efff;}
+
+/* SHOPPING */
+
+.shopping{
+    background:linear-gradient(135deg,#fff0f7,#f4eaff);
+    text-align:center;
+}
+
+.maintenance{
+    max-width:650px;
+    margin:auto;
+    padding:45px 20px;
+    background:#ffffffc9;
+    border:1px solid white;
+    border-radius:30px;
+    box-shadow:0 15px 45px #b84b8515;
+}
+
+.maintenance h3{
+    font-size:25px;
+    color:#d94b91;
+    margin-bottom:12px;
+}
+
+.maintenance p{
+    color:#856f85;
+}
+
+.status{
+    display:inline-block;
+    margin-top:22px;
+    padding:9px 20px;
+    border-radius:30px;
+    background:#fff0d0;
+    color:#956000;
+    font-size:12px;
+    font-weight:800;
+}
+
+/* ABOUT */
+
+.about{
+    text-align:center;
+}
+
+.about p{
+    max-width:750px;
+    margin:15px auto;
+    line-height:2;
+    color:#826f82;
+}
+
+/* CONTACT */
+
+.contact{
+    background:linear-gradient(135deg,#fff0f7,#f2eaff);
+    text-align:center;
+}
+
+.contact p{
+    color:#745c75;
+    margin:15px 0;
+    font-size:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#26152b;
+    color:white;
+    text-align:center;
+    padding:40px 15px 120px;
+    line-height:2.2;
+    font-size:13px;
+}
+
+.watermark{
+    display:inline-block;
+    padding:10px 24px;
+    margin-bottom:18px;
+    border:1px solid #ff8dca;
+    border-radius:30px;
+    color:#ff9bd1;
+    font-weight:800;
+    font-size:16px;
+    letter-spacing:1px;
+    text-shadow:0 0 15px #ff4db8;
+    box-shadow:0 0 20px #ff4db833;
+}
+
+footer span{
+    color:#ff8bc8;
+}
+
+/* BETA POPUP */
+
+.beta-notice{
+    position:fixed;
+    left:16px;
+    bottom:18px;
+    z-index:9999;
+    background:#190d20;
+    color:white;
+    padding:13px 17px;
+    border:1px solid #ff4db8;
+    border-radius:13px;
+    font-size:12px;
+    box-shadow:0 0 12px #ff4db8,
+               0 0 30px #ff4db855;
+    animation:betaGlow 2s infinite alternate;
+}
+
+.beta-notice strong{
+    color:#ff82c6;
+}
+
+@keyframes betaGlow{
+    to{
+        box-shadow:0 0 25px #ff4db8,
+                   0 0 40px #ff4db866;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    header{
+        flex-direction:column;
+        gap:14px;
+        padding:14px 8px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    nav{
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:15px;
+    }
+
+    nav a{
+        font-size:12px;
+    }
+
+    .hero{
+        min-height:570px;
+        padding:50px 7%;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    section{
+        padding:65px 6%;
+    }
+
+    .heading h2{
+        font-size:33px;
+    }
+
+    .beta-notice{
+        left:10px;
+        bottom:12px;
+        font-size:10px;
+        padding:10px 12px;
+    }
+
+    footer{
+        padding-bottom:125px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CINEMATIC INTRO -->
+
+<div class="intro" id="intro">
+
+    <div class="intro-title" id="introTitle"></div>
+
+    <div class="intro-subtitle">
+        A LITTLE WORLD OF HAPPINESS
+    </div>
+
+</div>
+
+<!-- FLOATING PARTICLES -->
+
+<div class="particle" style="top:20%;left:15%"></div>
+<div class="particle" style="top:45%;left:80%;animation-delay:2s"></div>
+<div class="particle" style="top:75%;left:30%;animation-delay:4s"></div>
+<div class="particle" style="top:85%;left:90%;animation-delay:1s"></div>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">H</div>
+        Her Little Store
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#shopping">Shopping</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            ✦ WELCOME TO OUR LITTLE WORLD ✦
+        </div>
+
+        <h1>
+            Welcome to
+            <span>Her Little Store</span>
+        </h1>
+
+        <p>
+            Your little corner of happiness! Discover everyday
+            essentials, delicious snacks, chocolates, drinks
+            and much more.
+        </p>
+
+        <a href="#categories" class="btn">
+            Explore Store ✨
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+    <div class="heading">
+        <h2>Our Categories</h2>
+        <p>A little something for everyone 💗</p>
+    </div>
+
+    <div class="categories">
+
+        <div class="card">
+            <div class="icon">🍫</div>
+            <h3>Chocolates</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🥤</div>
+            <h3>Juices & Drinks</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🍟</div>
+            <h3>Chips & Snacks</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛍️</div>
+            <h3>Daily Essentials</h3>
+        </div>
+
+        <div class="card">
+            <div class="icon">🍪</div>
+            <h3>Biscuits & Cookies</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SHOPPING -->
+
+<section class="shopping" id="shopping">
+
+    <div class="heading">
+        <h2>Shop Online</h2>
+        <p>Something special is on its way!</p>
+    </div>
+
+    <div class="maintenance">
+
+        <h3>🛍️ Coming Soon!</h3>
+
+        <p>
+            We're working on bringing online shopping
+            to our lovely customers.
+        </p>
+
+        <div class="status">
+            UNDER MAINTENANCE
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="heading">
+        <h2>Our Little Story 💗</h2>
+    </div>
+
+    <p>
+        Her Little Store is more than just a shop.
+        It is a place built with years of hard work,
+        care and trust. From everyday essentials
+        to your favourite snacks, we love being
+        a little part of your day.
+    </p>
+
+    <p>
+        Thank you for supporting our little store!
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="heading">
+        <h2>Get In Touch</h2>
+        <p>We would love to hear from you!</p>
+    </div>
+
+    <p>📍 Degree College Road near Masjid Owais Karni (RA)</p>
+
+    <p>📸 Follow us on Instagram</p>
+
+    <a class="btn"
+       href="https://www.instagram.com/her_little_store4/"
+       target="_blank">
+       Follow on Instagram
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="watermark">
+        ✦ MADE BY ZAID FX 💌 ✦
+    </div>
+
+    <p>© 2026 Her Little Store. All Rights Reserved.</p>
+
+    <p>Made with <span>♥</span> for our lovely customers.</p>
+
+</footer>
+
+<!-- BETA TESTING -->
+
+<div class="beta-notice">
+    ✨ <strong>Beta Testing</strong><br>
+    Website is currently under beta testing.
+</div>
+
+<!-- INTRO LETTER GENERATOR -->
+
+<script>
+
+const title = "HER LITTLE STORE";
+const container = document.getElementById("introTitle");
+
+[...title].forEach((letter,index)=>{
+
+    const span = document.createElement("span");
+
+    span.textContent = letter === " " ? "\u00A0" : letter;
+
+    span.style.animationDelay = (index * 0.09) + "s";
+
+    container.appendChild(span);
+
+});
+
+</script>
+
+</body>
+</html>
